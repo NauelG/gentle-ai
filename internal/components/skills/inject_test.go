@@ -456,3 +456,23 @@ func requiredBundledSkillIDs() []model.SkillID {
 		model.SkillImprover,
 	}
 }
+
+func TestInjectWritesSystematicDebuggingReferencesSubdir(t *testing.T) {
+	home := t.TempDir()
+
+	result, err := Inject(home, claudeAdapter(), []model.SkillID{model.SkillSystematicDebugging})
+	if err != nil {
+		t.Fatalf("Inject() error = %v", err)
+	}
+	if !result.Changed {
+		t.Fatalf("Inject() changed = false")
+	}
+
+	skillsDir := filepath.Join(home, ".claude", "skills")
+
+	assertNonEmptyFile(t, filepath.Join(skillsDir, "systematic-debugging", "SKILL.md"))
+	assertNonEmptyFile(t, filepath.Join(skillsDir, "systematic-debugging", "root-cause-tracing.md"))
+	assertNonEmptyFile(t, filepath.Join(skillsDir, "systematic-debugging", "defense-in-depth.md"))
+	assertNonEmptyFile(t, filepath.Join(skillsDir, "systematic-debugging", "condition-based-waiting.md"))
+	assertNonEmptyFile(t, filepath.Join(skillsDir, "systematic-debugging", "references", "debug-report-format.md"))
+}
