@@ -238,6 +238,8 @@ Read this table at session start. Antigravity supports multiple models via Missi
 | sdd-apply | sonnet | Implementation |
 | sdd-verify | sonnet | Validation against spec |
 | sdd-archive | haiku | Copy and close |
+| systematic-debugging-investigate | opus | Root-cause investigation (Phases 1–3) |
+| systematic-debugging-fix | sonnet | Single-change source fix (Phase 4) |
 | default | sonnet | SDD/JD phase fallback |
 
 <!-- /gentle-ai:sdd-model-assignments -->

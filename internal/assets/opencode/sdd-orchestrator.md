@@ -293,6 +293,8 @@ Read the configured models from `opencode.json` at session start (or before firs
 - Treat `agent.sdd-<phase>.model` as authoritative when it is set.
 - If a phase does not have an explicit model, use the default OpenCode runtime model for that agent and continue.
 - For named profiles, apply the same rule to the suffixed agent keys (for example, `sdd-apply-cheap`).
+- `systematic-debugging-investigate` → prefer `opus`; investigation is reasoning-heavy (Phases 1–3 only, no fix).
+- `systematic-debugging-fix` → prefer `sonnet`; single-change source fix (Phase 4).
 
 <!-- /gentle-ai:sdd-model-assignments -->
 
